@@ -5,7 +5,12 @@
 Solana bounty hunters, hackathon winners and Web3 freelancers get paid in SOL, USDC and long-tail SPL tokens — and at tax time they have nothing but explorer links. Payslip.sol fixes that: paste a transaction signature (or connect your wallet and pick a payment) and get a proper payslip showing what you received, what it was worth in **USD and INR on the day you received it**, what it's worth now, and the gain/loss since — with a downloadable receipt image and a CSV income log for your taxes.
 
 Built for the **Superteam × CoinGecko "Long Tail" Hackathon** (1–15 Dec 2026) — Consumer Apps track.
-Full project plan: [docs/PROJECT-PLAN.md](docs/PROJECT-PLAN.md)
+
+## Live demo
+**Try it now: https://payslip-sol-coral.vercel.app/**
+
+Example signature to try (a real 300 USDC payment):
+`5skzPvz1ndehCmLTL6ThyE1GwrJJC9jHLHgPrLE4XdYdbUTCGSzM6vqR9WAiBsALodiTkesrYYKtDfZPDdaDKbcY`
 
 ## How CoinGecko API is used
 CoinGecko data is the core of every payslip:
