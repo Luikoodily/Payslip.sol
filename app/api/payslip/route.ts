@@ -12,6 +12,21 @@ export async function POST(req: NextRequest) {
     if (!signature || typeof signature !== "string" || signature.length < 32) {
       return NextResponse.json({ error: "Paste a valid Solana transaction signature." }, { status: 400 });
     }
+    if (signature.trim().startsWith("0x")) {
+      return NextResponse.json(
+        {
+          error:
+            "That is an Ethereum/EVM transaction hash (it starts with 0x), not a Solana signature. Solana signatures are base58 — long strings of letters and numbers with no 0x, like the ones in your wallet's Solana history or on explorer.solana.com.",
+        },
+        { status: 400 }
+      );
+    }
+    if (!/^[1-9A-HJ-NP-Za-km-z]{80,90}$/.test(signature.trim())) {
+      return NextResponse.json(
+        { error: "That doesn't look like a Solana transaction signature (base58, 87–88 characters). Check you copied the full signature." },
+        { status: 400 }
+      );
+    }
 
     const parsed = await parsePayment(signature.trim());
     if (parsed.err) {
